@@ -1,0 +1,300 @@
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  ClipboardCheck,
+  FilePlus2,
+  LifeBuoy,
+  MapPin,
+  ShieldCheck,
+  UserPlus,
+} from 'lucide-react';
+import { buttonStyles } from '../../components/ui/Button.jsx';
+import { StatusBadge } from '../../components/ui/Badge.jsx';
+import { STATUS_META, STATUS_ORDER } from '../../lib/constants.js';
+
+const CITIZEN_STEPS = [
+  {
+    icon: UserPlus,
+    title: 'Create your citizen account',
+    text: 'Sign up with your name, email and optionally a phone number. It takes less than a minute.',
+  },
+  {
+    icon: FilePlus2,
+    title: 'Report the issue',
+    text: 'Choose a category, write a clear title and description, add an optional photo, and pin the exact location on the map.',
+  },
+  {
+    icon: MapPin,
+    title: 'Get a unique complaint ID',
+    text: 'Every report gets an ID like CP-2026-8F3A2B1C so you and the authorities can refer to it easily.',
+  },
+  {
+    icon: Building2,
+    title: 'Follow assignment and progress',
+    text: 'When an administrator assigns your complaint, the responsible department and officer appear in your timeline. You are notified at each status change.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Verify the fix — or reopen',
+    text: 'Once marked resolved, check the site. Verify to close it, or reopen with a note if the problem is not actually fixed.',
+  },
+];
+
+const AUTHORITY_STEPS = [
+  {
+    title: 'Receive assignments',
+    text: 'Complaints assigned to you or your department appear in your queue, sorted by priority and age. You get a notification whenever a new one is assigned to you.',
+  },
+  {
+    title: 'Keep citizens informed',
+    text: 'Move a complaint from Under review to In progress with a short note so the citizen knows work has started.',
+  },
+  {
+    title: 'Resolve with evidence',
+    text: 'Marking a complaint Resolved requires a resolution summary and supports an optional photo of the completed work.',
+  },
+  {
+    title: 'Respond to reopenings',
+    text: 'If a citizen reopens a resolution, it returns to your queue so your team can revisit the issue.',
+  },
+];
+
+const ADMIN_STEPS = [
+  {
+    title: 'Set up your city',
+    text: 'Create departments, register authority officers, and tailor categories with colours and icons.',
+  },
+  {
+    title: 'Triage and assign',
+    text: 'Review incoming complaints, set priorities, and assign them to the right department and officer.',
+  },
+  {
+    title: 'Monitor performance',
+    text: 'Use dashboards and analytics to track totals, pending queues, resolution rates, department performance and area-wise hotspots.',
+  },
+  {
+    title: 'Oversee IoT monitoring',
+    text: 'Register sensor devices, manage thresholds and acknowledge alerts. Demo readings come from a clearly labelled simulator.',
+  },
+];
+
+const STATUS_HELP = {
+  SUBMITTED: 'The citizen has filed the complaint. It is waiting for administrative triage or assignment.',
+  UNDER_REVIEW: 'The complaint has been assigned to a department and is being assessed.',
+  IN_PROGRESS: 'The responsible team is actively working on the issue.',
+  RESOLVED: 'The authority has marked the work complete with a resolution summary. The citizen now verifies it.',
+  VERIFIED: 'The citizen confirmed the fix. This is the successful end state of a complaint.',
+  REOPENED: 'The citizen reported that the resolution did not hold. The complaint returns to the department.',
+  REJECTED: 'The complaint was rejected with a written reason (for example, a duplicate or outside municipal scope).',
+};
+
+const FAQS = [
+  {
+    q: 'What is the difference between “Resolved” and “Verified”?',
+    a: '“Resolved” means the authority has finished the work and added a resolution summary. “Verified” means the citizen who filed the complaint confirmed the issue is actually fixed. Verified complaints are closed.',
+  },
+  {
+    q: 'Can I reopen a complaint after it is resolved?',
+    a: 'Yes. While a complaint is in the Resolved state, the citizen who filed it can reopen it with a note explaining what is still wrong. The department is notified and the complaint re-enters their workflow.',
+  },
+  {
+    q: 'Who can see my personal details?',
+    a: 'Your name, email and phone number are visible only to you and to the administrators and authority officers handling your complaints. The public map shows complaint details such as category, title, status and approximate location, but never your identity.',
+  },
+  {
+    q: 'Can anyone sign up as an authority officer or administrator?',
+    a: 'No. Public registration always creates a citizen account. Authority officers are registered by an administrator and linked to a department; administrator access is provisioned separately.',
+  },
+  {
+    q: 'Are the IoT readings on the platform from real sensors?',
+    a: 'Not by default. The platform supports MQTT ingestion from registered devices, but no hardware is included. In development and demos, readings are generated by a simulator and clearly labelled as simulated. The Admin → IoT devices page states this explicitly.',
+  },
+  {
+    q: 'Do I need a paid map API key?',
+    a: 'No. Maps are rendered with Leaflet using OpenStreetMap tiles, so there are no commercial map keys or billing accounts to configure.',
+  },
+];
+
+function StepList({ steps, numbered = true }) {
+  return (
+    <ol className="space-y-5">
+      {steps.map((step, index) => {
+        const Icon = step.icon;
+        return (
+          <li key={step.title} className="flex gap-4">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-700 text-sm font-bold text-white">
+              {index + 1}
+            </span>
+            <div>
+              <h4 className="flex items-center gap-2 text-base font-semibold text-slate-900">
+                {Icon && <Icon className="h-4 w-4 text-brand-700" aria-hidden="true" />}
+                {step.title}
+              </h4>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">{step.text}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+export default function HowItWorksPage() {
+  return (
+    <div>
+      <section className="border-b border-slate-200 bg-gradient-to-b from-brand-50 to-white">
+        <div className="container-page py-14 lg:py-20">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center rounded-full border border-brand-200 bg-white px-3 py-1 text-xs font-semibold text-brand-800">
+              How it works
+            </span>
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+              A clear path from report to verified resolution
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-slate-600">
+              CivicPulse gives citizens, authority officers and administrators each a simple set of
+              steps — all connected by the same complaint record and timeline.
+            </p>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/register" className={buttonStyles({ variant: 'primary' })}>
+              Report an issue
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link to="/map" className={buttonStyles({ variant: 'outline' })}>
+              Explore public complaints
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="container-page py-16">
+        <div className="card-surface p-6 sm:p-8">
+          <div className="flex items-start gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+              <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight text-slate-900">For citizens</h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Five simple steps from spotting a problem to confirming it is fixed.
+              </p>
+            </div>
+          </div>
+          <div className="mt-8">
+            <StepList steps={CITIZEN_STEPS} />
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="card-surface p-6 sm:p-8">
+            <div className="flex items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-civic-50 text-civic-700">
+                <Building2 className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+                  For authority officers
+                </h2>
+                <p className="mt-1 text-sm text-slate-500">
+                  A focused queue for the complaints your department owns.
+                </p>
+              </div>
+            </div>
+            <div className="mt-8">
+              <StepList steps={AUTHORITY_STEPS} />
+            </div>
+          </div>
+          <div className="card-surface p-6 sm:p-8">
+            <div className="flex items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white">
+                <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+                  For administrators
+                </h2>
+                <p className="mt-1 text-sm text-slate-500">
+                  Configure the platform, route work and measure outcomes.
+                </p>
+              </div>
+            </div>
+            <div className="mt-8">
+              <StepList steps={ADMIN_STEPS} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-50 py-16">
+        <div className="container-page">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">
+              Complaint lifecycle
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+              What each status means
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              Statuses follow a controlled workflow so complaints cannot skip critical steps such as
+              review, resolution notes or citizen verification.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {STATUS_ORDER.map((status) => (
+              <div key={status} className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5">
+                <span
+                  className="mt-1 h-3 w-3 shrink-0 rounded-full ring-4 ring-slate-100"
+                  style={{ backgroundColor: STATUS_META[status].dot }}
+                  aria-hidden="true"
+                />
+                <div>
+                  <StatusBadge status={status} />
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{STATUS_HELP[status]}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="container-page py-16">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">FAQ</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+              Frequently asked questions
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+              Still have a question? Reach out to your municipal coordinator or administrator for
+              help with your account or a specific complaint.
+            </p>
+            <div className="mt-6 flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+              <LifeBuoy className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
+              Include your complaint ID (for example CP-2026-XXXXXXXX) when asking about a specific
+              report.
+            </div>
+          </div>
+          <div className="space-y-3">
+            {FAQS.map((item) => (
+              <details
+                key={item.q}
+                className="group rounded-2xl border border-slate-200 bg-white px-5 py-4 open:shadow-card"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-slate-900">
+                  {item.q}
+                  <span className="text-xl font-normal leading-none text-slate-400 transition group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
