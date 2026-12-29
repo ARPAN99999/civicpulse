@@ -127,7 +127,7 @@ export const SENSOR_PRESETS = [
   { value: 'rainfall_mm', label: 'Rainfall', unit: 'mm', device_type: 'weather', min: 0, max: 200 },
 ];
 
-export const DEFAULT_MAP_CENTER = [12.9716, 77.5946];
+export const DEFAULT_MAP_CENTER = [22.5726, 88.3639];
 export const DEFAULT_MAP_ZOOM = 12;
 
 export const CHART_COLORS = [

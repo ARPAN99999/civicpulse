@@ -252,7 +252,7 @@ export default function DeviceFormModal({ open, onClose, device, onSaved }) {
             value={form.latitude}
             onChange={updateField('latitude')}
             error={errors.latitude}
-            placeholder="e.g. 12.9716"
+            placeholder="e.g. 22.5726"
           />
           <Input
             label="Longitude (optional)"
@@ -263,7 +263,7 @@ export default function DeviceFormModal({ open, onClose, device, onSaved }) {
             value={form.longitude}
             onChange={updateField('longitude')}
             error={errors.longitude}
-            placeholder="e.g. 77.5946"
+            placeholder="e.g. 88.3639"
           />
         </div>
 

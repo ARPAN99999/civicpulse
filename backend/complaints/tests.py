@@ -21,8 +21,8 @@ COMPLAINT_PAYLOAD = {
     "description": "A deep pothole near the central junction is damaging vehicles every day.",
     "address": "12 Main Street, Central Ward",
     "area": "Central Ward",
-    "latitude": 12.9716,
-    "longitude": 77.5946,
+    "latitude": 22.5726,
+    "longitude": 88.3639,
 }
 
 
